@@ -3,7 +3,7 @@ from .models import UserProfile
 from rest_framework import serializers
 import re
 
-# Name feld validators
+# Name field validators
 NAME_REGEX = re.compile(r"^[A-Za-z]+$")
 
 def validate_name(value, field_name="name"):
@@ -25,7 +25,7 @@ def validate_name(value, field_name="name"):
 
     return value
 
-# Phone number validtor
+# Phone number validator
 def validate_phone_number(value, instance=None):
     value = value.strip()
 

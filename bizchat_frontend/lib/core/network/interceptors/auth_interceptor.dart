@@ -1,6 +1,9 @@
 import 'package:bizchat_frontend/core/network/api_routes.dart';
 import 'package:bizchat_frontend/core/storage/token_storage.dart';
+import 'package:bizchat_frontend/features/auth/screens/login.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 
 class AuthInterceptor extends Interceptor {
   final TokenStorage storage;
@@ -24,6 +27,13 @@ class AuthInterceptor extends Interceptor {
 
   @override
   Future<void> onError(DioException err, ErrorInterceptorHandler handler) async {
+    if (err.response?.statusCode == 401 && err.response?.data["details"] == "Given token not valid for any token type") {
+      navigatorKe.currentState?.pushNamedAndRemoveUntil(
+        '/login',
+            (route) => false, // Clears the navigation stack
+      );
+    }
+
     if (err.response?.statusCode != 401) {
       return handler.next(err);
     }

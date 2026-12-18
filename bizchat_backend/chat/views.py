@@ -240,8 +240,6 @@ class MessageListView(generics.ListAPIView):
     def get(self, request, *args, **kwargs) -> Response:
         room_id: int | None = request.query_params.get("room_id")
 
-        response: Response = super().get(request, *args, **kwargs)
-
         if not room_id:
             return Response(
                 {"details": "room id parameter is required"},
@@ -259,7 +257,7 @@ class MessageListView(generics.ListAPIView):
                 status=status.HTTP_403_FORBIDDEN
             )
         
-        return response
+        return super().get(request, *args, **kwargs)
 
     def get_queryset(self):
         room_id: Optional[int] = self.request.query_params.get("room_id")

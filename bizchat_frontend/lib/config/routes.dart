@@ -11,6 +11,8 @@ import 'package:bizchat_frontend/features/settings/screens/settings_screen.dart'
 import 'package:flutter/material.dart';
 
 class AppRoute {
+  static final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+
   /// Chat routes
   static const String homeScreen = '/chat';
 

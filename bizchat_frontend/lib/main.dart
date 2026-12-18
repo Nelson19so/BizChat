@@ -24,6 +24,7 @@ class MyApp extends ConsumerWidget {
 
       theme: ThemeData(useMaterial3: true),
 
+      navigatorKey: AppRoute.navigatorKey,
       onGenerateRoute: AppRoute.generateRoute,
       initialRoute: AppRoute.homeScreen,
     );
